@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="초등학생을 위한 신나고 재미있는 구구단 모험 게임! 단별 연습, 랜덤 도전, 스피드 레이스로 구구단을 마스터해보세요.">
+  <meta name="keywords" content="구구단게임, 초등수학, 구구단연습, 구구단암기, 어린이수학게임, 구구단">
+  <meta name="author" content="Antigravity">
+  <title>신나는 구구단 모험! - 초등학생 구구단 마스터</title>
+  
+  <!-- 구글 폰트: 둥글둥글하고 귀여운 Fredoka와 Jua 폰트 적용 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Jua&display=swap" rel="stylesheet">
+  
+  <!-- 스타일시트 연동 -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-background">
+    <!-- 배경을 장식하는 움직이는 둥둥 풍선들 -->
+    <div class="bubble bubble-1"></div>
+    <div class="bubble bubble-2"></div>
+    <div class="bubble bubble-3"></div>
+    <div class="bubble bubble-4"></div>
+
+    <main class="app-container" id="app-container">
+      
+      <!-- 1. 시작 화면 -->
+      <section id="screen-start" class="screen active">
+        <header class="game-header-main">
+          <div class="logo-area">
+            <span class="logo-emoji">⚡</span>
+            <h1>신나는 구구단 모험!</h1>
+          </div>
+          <p class="subtitle">구구단을 마스터하고 우주 최강 수학 영웅이 되어봐요!</p>
+        </header>
+
+        <!-- 아바타 선택 섹션 -->
+        <div class="avatar-select-section">
+          <h2>1. 나만의 귀여운 아바타를 골라요!</h2>
+          <div class="avatar-grid" id="avatar-grid">
+            <button type="button" class="avatar-btn active" data-avatar="🦁" id="avatar-lion">
+              <span class="avatar-emoji">🦁</span>
+              <span class="avatar-name">멋쟁이 사자</span>
+            </button>
+            <button type="button" class="avatar-btn" data-avatar="🐼" id="avatar-panda">
+              <span class="avatar-emoji">🐼</span>
+              <span class="avatar-name">둥글 팬더</span>
+            </button>
+            <button type="button" class="avatar-btn" data-avatar="🦊" id="avatar-fox">
+              <span class="avatar-emoji">🦊</span>
+              <span class="avatar-name">똘똘이 여우</span>
+            </button>
+            <button type="button" class="avatar-btn" data-avatar="🐰" id="avatar-rabbit">
+              <span class="avatar-emoji">🐰</span>
+              <span class="avatar-name">껑충 토끼</span>
+            </button>
+            <button type="button" class="avatar-btn" data-avatar="🐱" id="avatar-cat">
+              <span class="avatar-emoji">🐱</span>
+              <span class="avatar-name">애교 야옹</span>
+            </button>
+            <button type="button" class="avatar-btn" data-avatar="🦄" id="avatar-unicorn">
+              <span class="avatar-emoji">🦄</span>
+              <span class="avatar-name">무지개 유니콘</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 모드 선택 섹션 -->
+        <div class="mode-select-section">
+          <h2>2. 어떤 게임을 해볼까요?</h2>
+          <div class="mode-grid">
+            <button type="button" class="mode-btn active" data-mode="practice" id="mode-practice">
+              <span class="mode-icon">📚</span>
+              <div class="mode-info">
+                <h3>단별 연습</h3>
+                <p>원하는 구구단을 콕 집어서 차근차근 배워요.</p>
+              </div>
+            </button>
+            <button type="button" class="mode-btn" data-mode="challenge" id="mode-challenge">
+              <span class="mode-icon">🏆</span>
+              <div class="mode-info">
+                <h3>랜덤 도전</h3>
+                <p>2단부터 9단까지 섞여 나오는 랜덤 모험!</p>
+              </div>
+            </button>
+            <button type="button" class="mode-btn" data-mode="speed" id="mode-speed">
+              <span class="mode-icon">⏱️</span>
+              <div class="mode-info">
+                <h3>스피드 레이스</h3>
+                <p>30초 안에 최대한 많은 문제를 맞추세요!</p>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- 구구단 단수 선택 (단별 연습일 때만 표시됨) -->
+        <div class="dan-select-section" id="dan-select-section">
+          <h2>3. 몇 단을 연습할까요?</h2>
+          <div class="dan-grid" id="dan-grid">
+            <button type="button" class="dan-btn active" data-dan="2" id="dan-2">2단</button>
+            <button type="button" class="dan-btn" data-dan="3" id="dan-3">3단</button>
+            <button type="button" class="dan-btn" data-dan="4" id="dan-4">4단</button>
+            <button type="button" class="dan-btn" data-dan="5" id="dan-5">5단</button>
+            <button type="button" class="dan-btn" data-dan="6" id="dan-6">6단</button>
+            <button type="button" class="dan-btn" data-dan="7" id="dan-7">7단</button>
+            <button type="button" class="dan-btn" data-dan="8" id="dan-8">8단</button>
+            <button type="button" class="dan-btn" data-dan="9" id="dan-9">9단</button>
+          </div>
+        </div>
+
+        <!-- 게임 시작 버튼 -->
+        <div class="action-section">
+          <button type="button" class="btn-start" id="btn-start-game">
+            모험 시작하기! 🚀
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. 게임 플레이 화면 -->
+      <section id="screen-game" class="screen">
+        <header class="game-status-bar">
+          <button type="button" class="btn-back" id="btn-back-menu" aria-label="메뉴로 돌아가기">
+            ⬅️ 나가기
+          </button>
+          <div class="status-metrics">
+            <div class="metric-box">
+              <span class="metric-label">현재 점수</span>
+              <span class="metric-value score-text" id="score-display">0</span>
+            </div>
+            <div class="metric-box speed-timer-box hide" id="speed-timer-box">
+              <span class="metric-label">남은 시간</span>
+              <span class="metric-value timer-text" id="timer-text">30초</span>
+            </div>
+            <div class="metric-box streak-box hide" id="streak-box">
+              <span class="metric-label">콤보!</span>
+              <span class="metric-value streak-text" id="streak-display">0🔥</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">문제</span>
+              <span class="metric-value" id="progress-display">1 / 10</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- 타이머 게이지 (스피드 레이스 시 시각적 시간 표시용) -->
+        <div class="progress-bar-container hide" id="timer-progress-container">
+          <div class="progress-bar" id="timer-progress-bar"></div>
+        </div>
+
+        <!-- 퀴즈 영역 -->
+        <div class="quiz-container">
+          <!-- 아바타 캐릭터 말풍선 대화 -->
+          <div class="character-speech-bubble">
+            <div class="avatar-speech" id="game-avatar-display">🦁</div>
+            <div class="speech-bubble">
+              <p id="speech-text">준비되었나요? 문제를 잘 보고 정답을 골라주세요!</p>
+            </div>
+          </div>
+
+          <!-- 곱셈 수식 표시 -->
+          <div class="formula-card" id="formula-card">
+            <span class="num" id="factor-a">7</span>
+            <span class="op">×</span>
+            <span class="num" id="factor-b">8</span>
+            <span class="eq">=</span>
+            <span class="q-mark" id="question-mark">?</span>
+          </div>
+
+          <!-- 정답 4지선다형 보기 영역 -->
+          <div class="options-grid">
+            <button type="button" class="option-btn" id="btn-opt-0">56</button>
+            <button type="button" class="option-btn" id="btn-opt-1">49</button>
+            <button type="button" class="option-btn" id="btn-opt-2">64</button>
+            <button type="button" class="option-btn" id="btn-opt-3">42</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 결과 및 피드백 화면 -->
+      <section id="screen-result" class="screen">
+        <div class="result-card">
+          <header class="result-header">
+            <div class="result-avatar" id="result-avatar">🦁</div>
+            <h2 id="result-title">대단해요! 아주 멋지게 완료했어요!</h2>
+            <p id="result-subtitle">모든 도전을 훌륭하게 완수했습니다.</p>
+          </header>
+
+          <!-- 획득한 별 애니메이션 효과 -->
+          <div class="star-rating" id="star-rating">
+            <span class="star" id="star-1">⭐</span>
+            <span class="star" id="star-2">⭐</span>
+            <span class="star" id="star-3">⭐</span>
+          </div>
+
+          <!-- 상세 점수 리포트 -->
+          <div class="result-report">
+            <div class="report-row">
+              <span>최종 점수</span>
+              <strong id="final-score">100점</strong>
+            </div>
+            <div class="report-row">
+              <span>맞힌 문제 수</span>
+              <strong id="final-correct">10 / 10</strong>
+            </div>
+            <div class="report-row" id="final-streak-row">
+              <span>최대 콤보</span>
+              <strong id="final-streak">10 연속🔥</strong>
+            </div>
+            <div class="report-row">
+              <span>최고 점수 (High Score)</span>
+              <strong id="high-score-display-result">100점</strong>
+            </div>
+          </div>
+
+          <!-- 액션 버튼들 -->
+          <div class="result-actions">
+            <button type="button" class="btn-primary" id="btn-replay">다시 도전하기 🔄</button>
+            <button type="button" class="btn-secondary" id="btn-to-main">처음으로 🏠</button>
+          </div>
+        </div>
+      </section>
+      
+    </main>
+  </div>
+
+  <!-- 파티클 효과(폭죽) 컨테이너 -->
+  <div id="confetti-container" class="confetti-container"></div>
+
+  <!-- 구구단 로직 스크립트 -->
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,920 @@
+/* ==========================================
+   1. 디자인 시스템 & CSS 변수 정의
+   ========================================== */
+:root {
+  --primary-font: 'Jua', 'Fredoka', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  
+  /* HSL 조화로운 아동 친화 컬러 팔레트 */
+  --bg-gradient-start: #a8c0ff;
+  --bg-gradient-end: #fbc2eb;
+  
+  --color-primary: #ff7e67;
+  --color-primary-hover: #ff684d;
+  --color-secondary: #ffea79;
+  --color-accent-blue: #4eb3ff;
+  --color-accent-green: #5cd65c;
+  --color-accent-purple: #b18fff;
+  --color-text-dark: #333333;
+  --color-text-light: #ffffff;
+  
+  --card-bg: rgba(255, 255, 255, 0.9);
+  --card-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  --btn-shadow: 0 8px 0px rgba(0, 0, 0, 0.15);
+  --btn-shadow-active: 0 2px 0px rgba(0, 0, 0, 0.15);
+  
+  --border-radius-lg: 28px;
+  --border-radius-md: 20px;
+  --border-radius-sm: 12px;
+  
+  --transition-elastic: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --transition-smooth: all 0.25s ease;
+}
+
+/* 기본 스타일 초기화 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--primary-font);
+  color: var(--color-text-dark);
+  background-color: #a8c0ff;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+}
+
+/* ==========================================
+   2. 배경 애니메이션 & 컨테이너
+   ========================================== */
+.app-background {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  overflow: hidden;
+}
+
+/* 둥둥 떠다니는 귀여운 뒷배경 버블 효과 */
+.bubble {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(2px);
+  z-index: 1;
+  pointer-events: none;
+  animation: floatUp 15s infinite linear;
+}
+
+.bubble-1 { width: 100px; height: 100px; left: 10%; bottom: -120px; animation-duration: 18s; }
+.bubble-2 { width: 140px; height: 140px; left: 75%; bottom: -160px; animation-duration: 25s; animation-delay: 2s; }
+.bubble-3 { width: 80px; height: 80px; left: 45%; bottom: -100px; animation-duration: 14s; animation-delay: 5s; }
+.bubble-4 { width: 120px; height: 120px; left: 85%; bottom: -140px; animation-duration: 20s; animation-delay: 8s; }
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.6;
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-110vh) rotate(360deg) scale(1.2);
+    opacity: 0;
+  }
+}
+
+/* 메인 카드 프레임 */
+.app-container {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 650px;
+  min-height: 580px;
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  border: 4px solid rgba(255, 255, 255, 0.8);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--card-shadow);
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* ==========================================
+   3. 화면 전환 효과 및 기본 공통 스타일
+   ========================================== */
+.screen {
+  display: none;
+  width: 100%;
+  animation: slideIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.1) forwards;
+}
+
+.screen.active {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-grow: 1;
+}
+
+@keyframes slideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 공통 숨김 처리 */
+.hide {
+  display: none !important;
+}
+
+/* ==========================================
+   4. 시작 화면 스타일
+   ========================================== */
+.game-header-main {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.logo-area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 5px;
+}
+
+.logo-emoji {
+  font-size: 2.5rem;
+  animation: rotateWiggle 3s infinite ease-in-out;
+}
+
+@keyframes rotateWiggle {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(15deg) scale(1.1); }
+  50% { transform: rotate(-15deg) scale(1.1); }
+  75% { transform: rotate(10deg) scale(1.05); }
+}
+
+.game-header-main h1 {
+  font-size: 2.3rem;
+  color: var(--color-primary);
+  text-shadow: 2px 2px 0px #ffffff, 4px 4px 0px rgba(0,0,0,0.08);
+  letter-spacing: 1px;
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  color: #666;
+  margin-top: 5px;
+}
+
+/* 4.1 아바타 그리드 */
+.avatar-select-section,
+.mode-select-section,
+.dan-select-section {
+  margin-bottom: 20px;
+}
+
+.avatar-select-section h2,
+.mode-select-section h2,
+.dan-select-section h2 {
+  font-size: 1.2rem;
+  color: #444;
+  margin-bottom: 12px;
+  border-left: 5px solid var(--color-primary);
+  padding-left: 8px;
+}
+
+.avatar-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+}
+
+.avatar-btn {
+  background: white;
+  border: 3px solid #e0e0e0;
+  border-radius: var(--border-radius-md);
+  padding: 10px 5px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  box-shadow: 0 4px 0px #e0e0e0;
+  transition: var(--transition-elastic);
+}
+
+.avatar-btn .avatar-emoji {
+  font-size: 2rem;
+  transition: var(--transition-elastic);
+}
+
+.avatar-btn .avatar-name {
+  font-size: 0.75rem;
+  font-weight: bold;
+  color: #777;
+}
+
+.avatar-btn:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-primary);
+  box-shadow: 0 8px 0px rgba(255, 126, 103, 0.2);
+}
+
+.avatar-btn:hover .avatar-emoji {
+  transform: scale(1.2);
+}
+
+.avatar-btn.active {
+  background: #fff0ed;
+  border-color: var(--color-primary);
+  box-shadow: 0 4px 0px var(--color-primary);
+  transform: translateY(2px);
+}
+
+.avatar-btn.active .avatar-name {
+  color: var(--color-primary);
+}
+
+/* 4.2 모드 그리드 */
+.mode-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mode-btn {
+  background: white;
+  border: 3px solid #e0e0e0;
+  border-radius: var(--border-radius-md);
+  padding: 12px 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  text-align: left;
+  box-shadow: 0 4px 0px #e0e0e0;
+  transition: var(--transition-elastic);
+}
+
+.mode-icon {
+  font-size: 2rem;
+  background: #f0f0f0;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: var(--transition-elastic);
+}
+
+.mode-info h3 {
+  font-size: 1.15rem;
+  color: #333;
+}
+
+.mode-info p {
+  font-size: 0.85rem;
+  color: #777;
+  margin-top: 2px;
+}
+
+.mode-btn:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-accent-blue);
+  box-shadow: 0 7px 0px rgba(78, 179, 255, 0.25);
+}
+
+.mode-btn:hover .mode-icon {
+  background: #e1f3ff;
+  transform: scale(1.1) rotate(10deg);
+}
+
+.mode-btn.active {
+  border-color: var(--color-accent-blue);
+  background: #f0f8ff;
+  box-shadow: 0 4px 0px var(--color-accent-blue);
+  transform: translateY(2px);
+}
+
+.mode-btn.active .mode-icon {
+  background: var(--color-accent-blue);
+  color: white;
+}
+
+.mode-btn.active .mode-info h3 {
+  color: var(--color-accent-blue);
+}
+
+/* 4.3 단수 그리드 (2단~9단) */
+.dan-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.dan-btn {
+  background: white;
+  border: 3px solid #e0e0e0;
+  border-radius: var(--border-radius-sm);
+  padding: 10px 0;
+  font-size: 1.2rem;
+  font-weight: bold;
+  font-family: var(--primary-font);
+  color: #555;
+  cursor: pointer;
+  box-shadow: 0 4px 0px #e0e0e0;
+  transition: var(--transition-elastic);
+}
+
+.dan-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-accent-purple);
+  box-shadow: 0 6px 0px rgba(177, 143, 255, 0.25);
+}
+
+.dan-btn.active {
+  background: #f7f2ff;
+  border-color: var(--color-accent-purple);
+  color: var(--color-accent-purple);
+  box-shadow: 0 4px 0px var(--color-accent-purple);
+  transform: translateY(2px);
+}
+
+/* 4.4 게임 시작 버튼 */
+.btn-start {
+  width: 100%;
+  background: linear-gradient(135deg, #ff7e67 0%, #ff5232 100%);
+  border: none;
+  border-radius: var(--border-radius-md);
+  padding: 16px;
+  color: white;
+  font-size: 1.5rem;
+  font-family: var(--primary-font);
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: var(--btn-shadow);
+  transition: var(--transition-elastic);
+  position: relative;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+.btn-start:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 20px rgba(255, 126, 103, 0.35);
+  background: linear-gradient(135deg, #ff927e 0%, #ff684d 100%);
+}
+
+.btn-start:active {
+  transform: translateY(4px);
+  box-shadow: var(--btn-shadow-active);
+}
+
+/* ==========================================
+   5. 게임 플레이 화면 스타일
+   ========================================== */
+.game-status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.btn-back {
+  background: #f0f0f0;
+  border: 2px solid #ddd;
+  border-radius: var(--border-radius-sm);
+  padding: 8px 12px;
+  font-size: 0.95rem;
+  font-family: var(--primary-font);
+  color: #666;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.btn-back:hover {
+  background: #e4e4e4;
+  color: #333;
+}
+
+.status-metrics {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.metric-box {
+  background: white;
+  border: 2px solid #eee;
+  border-radius: var(--border-radius-sm);
+  padding: 5px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.metric-label {
+  font-size: 0.75rem;
+  color: #888;
+}
+
+.metric-value {
+  font-size: 1.15rem;
+  font-weight: bold;
+  color: #333;
+}
+
+.score-text {
+  color: var(--color-primary);
+}
+
+.timer-text {
+  color: var(--color-accent-blue);
+}
+
+.streak-text {
+  color: #ff9900;
+  animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.15); }
+}
+
+/* 스피드 레이스 진행바 */
+.progress-bar-container {
+  width: 100%;
+  height: 12px;
+  background-color: #e0e0e0;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--color-accent-blue), #00e5ff);
+  transition: width 0.1s linear;
+}
+
+/* 5.1 아바타와 말풍선 */
+.quiz-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.character-speech-bubble {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  max-width: 480px;
+}
+
+.avatar-speech {
+  font-size: 3.5rem;
+  background: white;
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 3px solid #ffcc00;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.06);
+  animation: characterBounce 2s infinite ease-in-out;
+}
+
+@keyframes characterBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.speech-bubble {
+  flex-grow: 1;
+  background: white;
+  border: 3px solid #ffcc00;
+  border-radius: var(--border-radius-md);
+  padding: 12px 18px;
+  position: relative;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+}
+
+.speech-bubble::before {
+  content: '';
+  position: absolute;
+  left: -15px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-width: 8px 8px 8px 0;
+  border-style: solid;
+  border-color: transparent #ffcc00 transparent transparent;
+  display: block;
+  width: 0;
+}
+
+.speech-bubble::after {
+  content: '';
+  position: absolute;
+  left: -11px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-width: 6px 6px 6px 0;
+  border-style: solid;
+  border-color: transparent white transparent transparent;
+  display: block;
+  width: 0;
+}
+
+.speech-bubble p {
+  font-size: 1.05rem;
+  line-height: 1.4;
+  color: #444;
+}
+
+/* 5.2 수식 카드 */
+.formula-card {
+  width: 100%;
+  max-width: 450px;
+  background: linear-gradient(135deg, #ffffff 0%, #f9f9ff 100%);
+  border: 4px dashed #ffc5b3;
+  border-radius: var(--border-radius-lg);
+  padding: 30px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 10px 20px rgba(255, 126, 103, 0.05);
+}
+
+.formula-card span {
+  font-size: 3.5rem;
+  font-weight: 700;
+}
+
+.formula-card .num {
+  color: #333;
+}
+
+.formula-card .op {
+  color: var(--color-primary);
+  font-family: sans-serif; /* 곱하기 기호 특유의 미려함을 위해 기본 sans-serif 활용 */
+}
+
+.formula-card .eq {
+  color: #777;
+}
+
+.formula-card .q-mark {
+  background: #ffea79;
+  color: #d89600;
+  width: 80px;
+  height: 80px;
+  line-out: 80px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: var(--border-radius-md);
+  box-shadow: inset 0 -4px 0 rgba(0,0,0,0.1);
+  animation: bounceQ 1s infinite alternate;
+}
+
+@keyframes bounceQ {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.08); }
+}
+
+/* 5.3 4지선다 버튼 */
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  width: 100%;
+  max-width: 450px;
+}
+
+.option-btn {
+  background: white;
+  border: 4px solid #ddd;
+  border-radius: var(--border-radius-md);
+  padding: 18px;
+  font-size: 2.2rem;
+  font-family: var(--primary-font);
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: var(--btn-shadow);
+  transition: var(--transition-elastic);
+}
+
+.option-btn:nth-child(1) { border-color: var(--color-accent-green); color: var(--color-accent-green); }
+.option-btn:nth-child(2) { border-color: var(--color-accent-blue); color: var(--color-accent-blue); }
+.option-btn:nth-child(3) { border-color: var(--color-accent-purple); color: var(--color-accent-purple); }
+.option-btn:nth-child(4) { border-color: var(--color-primary); color: var(--color-primary); }
+
+.option-btn:hover {
+  transform: translateY(-4px);
+}
+.option-btn:nth-child(1):hover { box-shadow: 0 12px 0 rgba(92, 214, 92, 0.2); }
+.option-btn:nth-child(2):hover { box-shadow: 0 12px 0 rgba(78, 179, 255, 0.2); }
+.option-btn:nth-child(3):hover { box-shadow: 0 12px 0 rgba(177, 143, 255, 0.2); }
+.option-btn:nth-child(4):hover { box-shadow: 0 12px 0 rgba(255, 126, 103, 0.2); }
+
+.option-btn:active {
+  transform: translateY(4px);
+  box-shadow: var(--btn-shadow-active) !important;
+}
+
+/* 정답/오답 애니메이션 클래스 */
+.correct-pop {
+  animation: correctPop 0.5s ease-out;
+  background-color: #e6ffe6 !important;
+  border-color: #5cd65c !important;
+  color: #3b9e3b !important;
+}
+
+.wrong-shake {
+  animation: wrongShake 0.4s ease-in-out;
+  background-color: #ffe6e6 !important;
+  border-color: #ff6666 !important;
+  color: #cc3333 !important;
+}
+
+@keyframes correctPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+@keyframes wrongShake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+
+/* 수식 흔들림 효과 (오답일 때 사용) */
+.shake-card {
+  animation: wrongShake 0.4s ease-in-out;
+}
+
+/* ==========================================
+   6. 결과 화면 스타일
+   ========================================== */
+.result-card {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.result-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.result-avatar {
+  font-size: 4.5rem;
+  background: white;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 4px solid #ffcc00;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+  animation: floatAvatar 3s infinite alternate;
+}
+
+@keyframes floatAvatar {
+  0% { transform: translateY(0) rotate(-5deg); }
+  100% { transform: translateY(-10px) rotate(5deg); }
+}
+
+.result-header h2 {
+  font-size: 1.8rem;
+  color: var(--color-primary);
+  margin-top: 10px;
+}
+
+.result-header p {
+  font-size: 1.05rem;
+  color: #666;
+}
+
+/* 별점 시스템 */
+.star-rating {
+  display: flex;
+  gap: 15px;
+  margin: 10px 0;
+}
+
+.star {
+  font-size: 3rem;
+  color: #ddd;
+  text-shadow: 0 3px 6px rgba(0,0,0,0.05);
+  transform: scale(0);
+  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.5);
+}
+
+.star.active {
+  color: var(--color-secondary);
+  text-shadow: 0 4px 10px rgba(255, 234, 121, 0.5), 0 0 1px #ffcc00;
+  transform: scale(1.2);
+}
+
+/* 상세 리포트 */
+.result-report {
+  width: 100%;
+  max-width: 380px;
+  background: #f8f9fa;
+  border-radius: var(--border-radius-md);
+  padding: 15px 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.report-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.1rem;
+  color: #555;
+  border-bottom: 1px dashed #e9ecef;
+  padding-bottom: 8px;
+}
+
+.report-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.report-row strong {
+  font-size: 1.25rem;
+  color: #333;
+}
+
+/* 결과 액션 버튼 */
+.result-actions {
+  display: flex;
+  gap: 15px;
+  width: 100%;
+  max-width: 380px;
+}
+
+.btn-primary, .btn-secondary {
+  flex: 1;
+  padding: 14px;
+  border-radius: var(--border-radius-sm);
+  font-family: var(--primary-font);
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: var(--transition-elastic);
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: white;
+  border: none;
+  box-shadow: 0 5px 0px #d45943;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  background: var(--color-primary-hover);
+  box-shadow: 0 7px 0px #d45943;
+}
+
+.btn-primary:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0px #d45943;
+}
+
+.btn-secondary {
+  background: white;
+  color: #555;
+  border: 3px solid #ddd;
+  box-shadow: 0 5px 0px #ddd;
+}
+
+.btn-secondary:hover {
+  transform: translateY(-2px);
+  border-color: #bbb;
+  box-shadow: 0 7px 0px #bbb;
+}
+
+.btn-secondary:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0px #bbb;
+}
+
+/* ==========================================
+   7. 폭죽 파티클 효과
+   ========================================== */
+.confetti-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 100;
+  overflow: hidden;
+}
+
+.confetti-particle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  animation: fall 3s ease-out forwards;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-20px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(105vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* ==========================================
+   8. 미디어 쿼리 (반응형 지원)
+   ========================================== */
+@media (max-width: 600px) {
+  .app-container {
+    padding: 20px 15px;
+    min-height: auto;
+  }
+  
+  .game-header-main h1 {
+    font-size: 1.8rem;
+  }
+  
+  .avatar-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .avatar-btn .avatar-emoji {
+    font-size: 1.7rem;
+  }
+  
+  .dan-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  
+  .formula-card span {
+    font-size: 2.8rem;
+  }
+  
+  .formula-card .q-mark {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .option-btn {
+    font-size: 1.8rem;
+    padding: 12px;
+  }
+  
+  .result-avatar {
+    font-size: 3.5rem;
+    width: 80px;
+    height: 80px;
+  }
+}
